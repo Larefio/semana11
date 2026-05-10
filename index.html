@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banco BCP</title>
+    <link rel="stylesheet" href="style/styles.css" />
+  </head>
+  <body>
+    <div class="cajero-frame">
+      <div class="cajero-pantalla">
+        <div class="carga" id="pantallaCarga">
+          <div class="spinner"></div>
+          <p>Procesando...</p>
+        </div>
+
+        <section id="inicio" class="pantalla activa">
+          <div class="cuerpo">
+            <h1 class="logo-bcp">BANCO BCP</h1>
+
+            <p class="texto-bienvenida">Bienvenido al Cajero Virtual</p>
+
+            <button class="btn-ok" onclick="cargarPantalla('login')">
+              Iniciar Sesión
+            </button>
+          </div>
+        </section>
+
+        <section id="login" class="pantalla">
+          <div class="header">BCP</div>
+
+          <div class="cuerpo">
+            <h2>Ingrese sus datos</h2>
+
+            <select id="selectCuenta">
+              <option value="">Seleccione usuario</option>
+
+              <option value="44788834">Mali</option>
+
+              <option value="10247439">Gera</option>
+
+              <option value="98005362">Sabi</option>
+            </select>
+
+            <input
+              type="password"
+              id="inputPass"
+              maxlength="4"
+              readonly
+              class="display-pin"
+              placeholder="PIN"
+            />
+
+            <div class="teclado">
+              <button onclick="presionar(1)">1</button>
+              <button onclick="presionar(2)">2</button>
+              <button onclick="presionar(3)">3</button>
+
+              <button onclick="presionar(4)">4</button>
+              <button onclick="presionar(5)">5</button>
+              <button onclick="presionar(6)">6</button>
+
+              <button onclick="presionar(7)">7</button>
+              <button onclick="presionar(8)">8</button>
+              <button onclick="presionar(9)">9</button>
+
+              <button class="btn-clear" onclick="borrar()">C</button>
+
+              <button onclick="presionar(0)">0</button>
+
+              <button onclick="login()">OK</button>
+            </div>
+
+            <p class="error" id="errorLogin">PIN incorrecto</p>
+          </div>
+        </section>
+
+        <section id="menu" class="pantalla">
+          <div class="header">Menú Principal</div>
+
+          <div class="cuerpo">
+            <div class="menu">
+              <button onclick="mostrarSaldo()">Consultar Saldo</button>
+
+              <button onclick="abrirDeposito()">Depositar</button>
+
+              <button onclick="abrirRetiro()">Retirar</button>
+
+              <button onclick="logout()">Salir</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="saldo" class="pantalla">
+          <div class="header">Estado de Cuenta</div>
+
+          <div class="cuerpo">
+            <div class="voucher">
+              <h2>BANCO BCP</h2>
+
+              <p id="saldoTexto">Saldo: S/ 0.00</p>
+
+              <hr />
+
+              <div id="historialMovimientos"></div>
+            </div>
+
+            <button class="btn-ok" onclick="volverMenu()">Volver</button>
+          </div>
+        </section>
+
+        <section id="deposito" class="pantalla">
+          <div class="cuerpo">
+            <div class="montos-grid">
+              <button onclick="seleccionarMonto('montoDeposito', 20)">
+                S/ 20
+              </button>
+              <button onclick="seleccionarMonto('montoDeposito', 50)">
+                S/ 50
+              </button>
+              <button onclick="seleccionarMonto('montoDeposito', 100)">
+                S/ 100
+              </button>
+              <button onclick="seleccionarMonto('montoDeposito', 150)">
+                S/ 150
+              </button>
+            </div>
+
+            <input
+              type="number"
+              id="montoDeposito"
+              placeholder="Monto personalizado"
+            />
+
+            <button class="btn-ok" onclick="depositar()">
+              Confirmar Depósito
+            </button>
+
+            <button class="btn-ok" onclick="volverMenu()">Volver</button>
+          </div>
+        </section>
+
+        <section id="retiro" class="pantalla">
+          <div class="header">Retirar</div>
+
+          <div class="cuerpo">
+            <div class="montos-grid">
+              <button onclick="seleccionarMonto('montoRetiro', 20)">
+                S/ 20
+              </button>
+              <button onclick="seleccionarMonto('montoRetiro', 50)">
+                S/ 50
+              </button>
+              <button onclick="seleccionarMonto('montoRetiro', 100)">
+                S/ 100
+              </button>
+              <button onclick="seleccionarMonto('montoRetiro', 150)">
+                S/ 150
+              </button>
+            </div>
+
+            <input
+              type="number"
+              id="montoRetiro"
+              placeholder="Monto personalizado"
+            />
+
+            <button class="btn-ok" onclick="retirar()">Confirmar Retiro</button>
+
+            <button class="btn-ok" onclick="volverMenu()">Volver</button>
+
+            <p class="error" id="errorRetiro">Fondos insuficientes</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
